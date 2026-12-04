@@ -36,24 +36,17 @@ modules:
         - repo: copr:copr.fedorainfracloud.org:atim:starship
           packages:
             - starship
-        #- repo: terra
-        #  packages:
-        #    - zed
-        # - antigravity
+        - appstream-data
         - bazaar
-        # - bluecurve-cursor-theme
-        # - bluecurve-icon-theme
-        # - chromium
         - clevis
         - clevis-pin-tpm2
         - clevis-systemd
         - clevis-udisks2
         - dialog
-        #- elementary-files
         - firefox
         - firefoxpwa
         - fuzzel
-        - ghostty #-nightly
+        - ghostty
         - gvfs-mtp
         - keylime
         - libevdev-devel
@@ -62,6 +55,7 @@ modules:
         - microsoft-edge-stable
         - neovim
         - podman-compose
+        - qt6-qtwebsockets
         # - tpm2-tools
         - virtiofsd
         - waypipe
