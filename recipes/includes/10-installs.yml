@@ -83,6 +83,14 @@ modules:
   #      dnf config-manager setopt terra-extras.enabled=0
   #    # dnf config-manager setopt terra-mesa.enabled=0
 
+  - type: dnf
+    install:
+      packages:
+        # renovate: datasource=github-releases depName=patrickjaja/claude-desktop-extra
+        - https://github.com/patrickjaja/claude-desktop-extra/releases/download/v18.35363.2/claude-desktop-extra-18.35363.2-1.x86_64.rpm
+        # renovate: datasource=github-releases depName=music-assistant/desktop-app
+        - https://github.com/music-assistant/desktop-app/releases/download/0.8.1/Music.Assistant-0.8.1-1.x86_64.rpm
+
   - type: copy
     from: ghcr.io/perchnet/interception-vimproved:latest
     src: /usr/
@@ -97,6 +105,11 @@ modules:
     from: ghcr.io/perchnet/winbox-oci:latest
     src: /
     dest: /
+
+  - type: copy
+    from: ghcr.io/perchnet/edge-policies:latest
+    src: /etc/opt/edge/policies/
+    dest: /etc/opt/edge/policies/
 
   - type: script
     scripts:

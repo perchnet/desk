@@ -2,5 +2,108 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended"
+  ],
+  "customManagers": [
+    {
+      "description": "claude-desktop-extra RPM release URL, tracked by GitHub release tag",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^recipes/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "(?<fullMatch>github\\.com/(?<depName>patrickjaja/claude-desktop-extra)/releases/download/v(?<currentValue>[^/\\s]+)/claude-desktop-extra-[^\\s]+?\\.x86_64\\.rpm)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "extractVersionTemplate": "^v(?<version>.+)$",
+      "autoReplaceStringTemplate": "github.com/{{depName}}/releases/download/v{{newValue}}/claude-desktop-extra-{{newValue}}-1.x86_64.rpm"
+    },
+    {
+      "description": "Music Assistant desktop RPM release URL, tracked by GitHub release tag (plain version tags, no v prefix)",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^recipes/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "(?<fullMatch>github\\.com/(?<depName>music-assistant/desktop-app)/releases/download/(?<currentValue>[^/\\s]+)/Music\\.Assistant-[^\\s]+?\\.x86_64\\.rpm)"
+      ],
+      "datasourceTemplate": "github-releases",
+      "autoReplaceStringTemplate": "github.com/{{depName}}/releases/download/{{newValue}}/Music.Assistant-{{newValue}}-1.x86_64.rpm"
+    },
+    {
+      "description": "Git commit hashes annotated with a `# renovate: datasource=git-refs depName=<repo url> branch=<branch>` comment on the line above",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^recipes/.+\\.ya?ml$/",
+        "/^files/scripts/.+\\.sh$/"
+      ],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=(?<datasource>git-refs)\\s+depName=(?<depName>\\S+)\\s+branch=(?<currentValue>\\S+)\\s*\\n[^\\n]*?(?<currentDigest>[0-9a-f]{40})"
+      ]
+    },
+    {
+      "description": "BlueBuild recipe base image",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^recipes/recipe\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "(?m)^base-image:\\s*[\"']?(?<depName>[^\\s\"'#]+)[\"']?\\s*\\n(?:#.*\\n|\\s*\\n)*image-version:\\s*[\"']?(?<currentValue>[^\\s\"'@#]+)(?:@(?<currentDigest>sha256:[0-9a-f]{64}))?"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "description": "Container images referenced by BlueBuild modules (copy `from:`, custom module `source:`)",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^recipes/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "(?m)^\\s*(?:from|source):\\s*[\"']?(?<depName>[a-z0-9.-]+\\.[a-z]+/[^\\s:@\"'#]+)(?::(?<currentValue>[^\\s@\"'#]+))?(?:@(?<currentDigest>sha256:[0-9a-f]{64}))?"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "description": "Versioned BlueBuild modules, e.g. `type: default-flatpaks@v1`",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^recipes/.+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "(?m)^\\s*-?\\s*type:\\s*[\"']?(?<depName>[a-z0-9-]+)@(?<currentValue>v\\d+)"
+      ],
+      "datasourceTemplate": "docker",
+      "packageNameTemplate": "ghcr.io/blue-build/modules/{{depName}}",
+      "versioningTemplate": "regex:^v(?<major>\\d+)$"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Group BlueBuild module bumps",
+      "matchPackageNames": [
+        "ghcr.io/blue-build/modules/**",
+        "blue-build/**"
+      ],
+      "groupName": "BlueBuild"
+    },
+    {
+      "description": "Only track plain release tags: their RPM assets are always named <version>-1; -N rebuild tags use a different asset name",
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "patrickjaja/claude-desktop-extra"
+      ],
+      "allowedVersions": "!/-\\d+$/"
+    },
+    {
+      "description": "Only plain release tags for Music Assistant: RPM assets are named <version>-1",
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "music-assistant/desktop-app"
+      ],
+      "allowedVersions": "!/-\\d+$/"
+    }
   ]
 }
