@@ -89,7 +89,7 @@ modules:
         # renovate: datasource=github-releases depName=patrickjaja/claude-desktop-extra
         - https://github.com/patrickjaja/claude-desktop-extra/releases/download/v18.35363.2/claude-desktop-extra-18.35363.2-1.x86_64.rpm
         # renovate: datasource=github-releases depName=music-assistant/desktop-app
-        - https://github.com/music-assistant/desktop-app/releases/download/0.8.1/Music.Assistant-0.8.1-1.x86_64.rpm
+        - https://github.com/music-assistant/desktop-app/releases/download/0.8.2/Music.Assistant-0.8.2-1.x86_64.rpm
 
   - type: copy
     from: ghcr.io/perchnet/interception-vimproved:latest
